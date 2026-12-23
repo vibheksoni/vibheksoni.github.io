@@ -126,10 +126,9 @@ main {
 
 .portrait {
     display: block;
-    width: 5.5rem;
-    height: 5.5rem;
+    width: 6.5rem;
+    height: 6.5rem;
     object-fit: cover;
-    object-position: 50% 30%;
     border-radius: 4px;
 }
 
@@ -279,7 +278,8 @@ figure {
     margin: 1.5rem 0 2.25rem;
 }
 
-figure img {
+figure img,
+figure video {
     display: block;
     width: 100%;
     height: auto;
