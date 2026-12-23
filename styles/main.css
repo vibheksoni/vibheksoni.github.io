@@ -296,8 +296,11 @@ figcaption {
 }
 
 .plain {
-    padding: 0;
     list-style: none;
+}
+
+.plain:not(.timeline) {
+    padding: 0;
 }
 
 .plain li + li {
