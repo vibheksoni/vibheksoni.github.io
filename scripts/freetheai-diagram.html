@@ -44,6 +44,17 @@
   .foot { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--soft);
     display: flex; justify-content: space-between; font: 500 12.9px/1.4 "IBM Plex Mono", Consolas, monospace; color: var(--quiet); }
   .foot b { color: var(--ink); font-weight: 700; }
+  /* Phone layout: one column, arrows point down. */
+  [data-layout="phone"] .wrap { width: 340px; }
+  [data-layout="phone"] .title span + span { display: none; }
+  [data-layout="phone"] .flow { grid-template-columns: 1fr; }
+  [data-layout="phone"] .box ul { margin-top: 5px; }
+  [data-layout="phone"] .arrow { height: 24px; }
+  [data-layout="phone"] .arrow::before { left: 50%; right: auto; top: 3px; bottom: 6px; border-top: 0; border-left: 1.5px solid var(--line); }
+  [data-layout="phone"] .arrow::after { left: calc(50% - 3.75px); right: auto; top: auto; bottom: 2px; border-top: 7px solid var(--line); border-bottom: 0; border-left: 4.5px solid transparent; border-right: 4.5px solid transparent; }
+  [data-layout="phone"] .stores { display: block; margin-top: 14px; }
+  [data-layout="phone"] .drop { grid-template-columns: 1fr; gap: 10px; padding-top: 0; }
+  [data-layout="phone"] .drop::before { content: none; }
 </style>
 </head>
 <body>
@@ -80,7 +91,7 @@
     </div>
   </div>
 
-  <div class="foot"><span>OpenAI-compatible: chat, Responses, Messages, tools, images, streaming</span><span><b>{{tokens}}</b> tokens &middot; <b>{{requests}}</b> requests</span></div>
+  <div class="foot"><span>OpenAI-compatible: chat, Responses, Messages, tools, images, streaming</span></div>
 </div>
 </body>
 </html>
