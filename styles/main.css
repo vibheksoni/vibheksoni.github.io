@@ -1,6 +1,5 @@
 /*
  * One readable column, one typeface, one link treatment.
- * Choices and the research behind them are in DESIGN.md.
  */
 :root {
     --bg: #121314;
@@ -17,7 +16,7 @@
 
 /* Text grows with very wide screens instead of leaving a thin strip in the middle. */
 html {
-    font-size: clamp(16px, 0.42vw + 10.5px, 22px);
+    font-size: clamp(100%, 0.42vw + 10.5px, 137.5%);
     background: var(--bg);
     -webkit-text-size-adjust: 100%;
 }
@@ -186,84 +185,53 @@ h3 {
     content: "\00a0\00b7\00a0";
 }
 
-/*
- * Timeline: one thin neutral line with a small open dot per item. On wide screens the line
- * and the dates hang in the left margin so the text keeps the same edge as the intro.
- */
-.timeline {
-    position: relative;
-    padding-left: 1.5rem;
-}
-
-.timeline::before {
-    content: "";
-    position: absolute;
-    left: 0.3rem;
-    top: 0.55rem;
-    bottom: 0.55rem;
-    width: 1px;
-    background: var(--rule);
-}
-
-.timeline > .entry,
-.timeline > li {
-    position: relative;
-}
-
-.timeline > .entry::before,
-.timeline > li::before {
-    content: "";
-    position: absolute;
-    left: calc(-1.5rem + 0.3rem - 4px);
-    top: 0.5em;
-    width: 7px;
-    height: 7px;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    background: var(--bg);
-}
-
-.timeline .when {
+/* Dates sit on the same row as their title, right-aligned, so each one reads with its item. */
+.entries .when,
+.dated .when {
     display: block;
+    font-size: 0.95rem;
 }
 
-.timeline .when::before {
+.entries .when::before,
+.dated .when::before {
     content: none;
 }
 
-.timeline > li + li {
-    margin-top: 0.9rem;
-}
-
-@media (min-width: 1180px) {
-    .timeline {
-        padding-left: 0;
-    }
-
-    .timeline::before {
-        left: -1.75rem;
-    }
-
-    .timeline > .entry::before,
-    .timeline > li::before {
-        left: calc(-1.75rem - 4px);
-    }
-}
-
-/* Dates sit on the same row as their title, right-aligned, so each one reads with its item. */
 @media (min-width: 640px) {
-    .timeline h3,
-    .timeline > li {
+    .entries h3,
+    .dated > li {
         display: flex;
         justify-content: space-between;
         align-items: baseline;
         gap: 1.5rem;
     }
 
-    .timeline .when {
+    .entries .when,
+    .dated .when {
         flex: none;
-        font-size: 0.95rem;
     }
+}
+
+.steps {
+    margin: 0.75rem 0 2.25rem;
+    border-top: 1px solid var(--rule);
+}
+
+.steps div {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: 0 1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+.steps dt {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.steps dd {
+    margin: 0;
 }
 
 .entry + .entry {
@@ -272,6 +240,10 @@ h3 {
 
 .entry p {
     margin-top: 0.3rem;
+}
+
+.entry p + p {
+    margin-top: 0.9rem;
 }
 
 figure {
@@ -299,7 +271,7 @@ figcaption {
     list-style: none;
 }
 
-.plain:not(.timeline) {
+.plain {
     padding: 0;
 }
 

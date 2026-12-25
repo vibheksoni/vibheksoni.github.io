@@ -127,7 +127,7 @@
             href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&display=swap"
             rel="stylesheet"
         />
-        <link rel="stylesheet" href="styles/main.css?v=20261223b" />
+        <link rel="stylesheet" href="styles/main.css?v=20261224" />
 
         <script type="application/ld+json">
             {
@@ -222,7 +222,7 @@
                                 "@id": "https://secrets.wtf/#website",
                                 "name": "secrets.wtf",
                                 "url": "https://secrets.wtf/",
-                                "description": "Defensive index of exposed Ollama and LM Studio hosts with remediation steps.",
+                                "description": "Index of Ollama and LM Studio servers found open to the internet, with a removal request process.",
                                 "creator": {
                                     "@id": "https://vibheksoni.com/#vibhek-soni"
                                 }
@@ -305,7 +305,7 @@
                         "url": "https://vibheksoni.com/",
                         "name": "Vibhek Soni",
                         "description": "Public profile for Vibhek Soni, focused on FreeTheAI, backend systems, AI infrastructure, MCP tooling, browser automation, protocol analysis, and security research.",
-                        "dateModified": "2026-12-23",
+                        "dateModified": "2026-12-24",
                         "primaryImageOfPage": {
                             "@type": "ImageObject",
                             "url": "https://vibheksoni.com/vibhek-soni-profile.jpg",
@@ -345,9 +345,8 @@
                     <h1 id="name">Vibhek Soni</h1>
                     <p class="role">Backend engineer in New York &middot; AI infrastructure and security</p>
                     <p>
-                        I build API infrastructure and security tools, usually by taking a
-                        protocol apart first. I&rsquo;m into LLM gateways,
-                        coding agents, reverse engineering and Windows internals.
+                        I build LLM gateways and tools for AI agents, mostly in Python and Go.
+                        I also take apart protocols and Windows software to see how they work.
                     </p>
                     <p>
                         I run <a href="https://freetheai.org/">FreeTheAI</a>, an
@@ -367,31 +366,32 @@
 
                 <section id="work" aria-labelledby="work-heading">
                     <h2 id="work-heading">Work</h2>
-                    <div class="timeline">
+                    <div class="entries">
                     <article class="entry">
                         <h3><a href="https://freetheai.org/">FreeTheAI</a><span class="when">Nov 2024 to now</span></h3>
                         <p>
-                            An AI API marketplace behind one
-                            OpenAI-compatible endpoint. I built and run the Go gateway:
-                            keys and accounts, credits, rate limits, abuse controls,
-                            usage metering, and routing by price or speed. Go, Gin,
-                            PostgreSQL, Redis.
+                            An AI API marketplace behind one OpenAI-compatible endpoint. I built
+                            and run the Go gateway. Its busiest day passed 2.4 billion tokens
+                            and 73,000 requests. Go, Gin, PostgreSQL, Redis.
                         </p>
-                        <figure>
-                            <picture>
-                                <source media="(max-width: 640px)" srcset="freetheai-request-path-phone.png?v=20261223" width="680" height="1488" />
-                                <img src="freetheai-request-path.png?v=20261223" width="1580" height="620" loading="lazy" decoding="async" alt="FreeTheAI request path: clients, the Go gateway (keys, credits, limits, metering), a router, and upstream models, with PostgreSQL and Redis." />
-                            </picture>
-                            <figcaption>How a request moves through FreeTheAI.</figcaption>
-                        </figure>
+                        <p>What happens to a paid request:</p>
+                        <dl class="steps">
+                            <div><dt>Check</dt><dd>The key, the account and its rate and concurrency limits.</dd></div>
+                            <div><dt>Hold</dt><dd>Funds are held in the wallet before any provider is called.</dd></div>
+                            <div><dt>Route</dt><dd>A provider is picked by price or measured latency. On a timeout or a rate limit the next one is tried, and a circuit breaker skips one that keeps failing.</dd></div>
+                            <div><dt>Stream</dt><dd>Tokens go straight back. Once the first bytes are out, the request stays on that provider.</dd></div>
+                            <div><dt>Settle</dt><dd>The hold becomes the real token cost. If the provider failed, the user pays nothing.</dd></div>
+                        </dl>
                     </article>
 
                     <article class="entry">
                         <h3><a href="https://github.com/vibheksoni/stealth-browser-mcp">Stealth Browser MCP</a><span class="when">2025 to now</span></h3>
                         <p>
-                            An MCP server that lets AI agents drive a real Chrome browser
-                            over the DevTools Protocol. Python. Over 3,400 stars and
-                            400 forks, with code merged from ten outside contributors.
+                            A Python MCP server that lets AI agents drive a real Chrome browser
+                            over the DevTools Protocol. Over 3,400 stars and 400 forks, with code
+                            merged from ten outside contributors. A browser detection benchmark
+                            runs every week on Linux, Windows and macOS and publishes the results
+                            in the repo.
                         </p>
                         <figure>
                             <video class="demo" src="stealth-browser-mcp-demo.mp4" poster="stealth-browser-mcp-demo.webp" width="1122" height="802" muted loop playsinline controls preload="none" aria-label="Claude Code blocks google.com in a real Chrome window, then redirects it to YouTube"></video>
@@ -400,21 +400,11 @@
                     </article>
 
                     <article class="entry">
-                        <h3><a href="https://goonpai.chat/">GoonPAI</a><span class="when">Oct 2026 to now</span></h3>
+                        <h3><a href="https://github.com/vibheksoni/unbuned">Unbuned</a><span class="when">2026</span></h3>
                         <p>
-                            A roleplay chat site I&rsquo;m building on the FreeTheAI API. It
-                            brings the tools SillyTavern users rely on, like character card
-                            import, lorebooks, personas and chat presets, to a hosted site
-                            with a simpler interface. It also has a creator studio for
-                            writing and publishing characters. Go, Nuxt, PostgreSQL, Redis.
-                        </p>
-                    </article>
-
-                    <article class="entry">
-                        <h3><a href="https://secrets.wtf/">secrets.wtf</a><span class="when">2026</span></h3>
-                        <p>
-                            A defensive index of 181 exposed Ollama and LM Studio hosts,
-                            each listed with remediation steps.
+                            Recovers the JavaScript inside Bun-compiled executables, split back
+                            into files. If the app shipped source maps you get the original
+                            source. One Python file with no dependencies.
                         </p>
                     </article>
 
@@ -422,58 +412,62 @@
                         <h3><a href="https://github.com/vibheksoni/UniClaudeProxy">UniClaudeProxy</a><span class="when">2026</span></h3>
                         <p>
                             A FastAPI proxy that lets Claude Code run on OpenAI, Gemini,
-                            DeepSeek, and Ollama models, with streaming and tool calls.
+                            DeepSeek and Ollama models, with streaming and tool calls.
                         </p>
                     </article>
 
                     <article class="entry">
                         <h3><a href="https://github.com/vibheksoni/session-export">UniSessions</a><span class="when">2026</span></h3>
                         <p>
-                            Moves chat sessions between AI coding agents like Claude Code
-                            and Codex. SDK, CLI, and MCP server.
+                            Moves sessions between AI coding agents like Claude Code and Codex.
+                            Python SDK, CLI and MCP server.
                         </p>
                     </article>
 
                     <article class="entry">
-                        <h3><a href="https://github.com/vibheksoni/unbuned">Unbuned</a><span class="when">2026</span></h3>
-                        <p>Recovers the JavaScript bundled inside Bun-compiled executables.</p>
+                        <h3><a href="https://goonpai.chat/">GoonPAI</a><span class="when">Oct 2026 to now</span></h3>
+                        <p>
+                            A roleplay chat site I&rsquo;m building on the FreeTheAI API.
+                            Go, Nuxt, PostgreSQL, Redis.
+                        </p>
                     </article>
 
                     <article class="entry">
-                        <h3>Smaller projects</h3>
+                        <h3><a href="https://secrets.wtf/">secrets.wtf</a><span class="when">2026</span></h3>
                         <p>
-                            <a href="https://github.com/vibheksoni/t3router">T3 Router</a> and
-                            <a href="https://github.com/vibheksoni/axiomtrade-rs">Axiom Trade RS</a> (Rust API clients),
-                            <a href="https://github.com/vibheksoni/VerbalCodeAi">VerbalCodeAI</a> (local code search),
-                            <a href="https://github.com/vibheksoni/dma-spoofer">DMA Spoofer</a> and
-                            <a href="https://github.com/vibheksoni/ferrox">Ferrox</a> (Rust research into Windows internals).
-                            Everything else is on <a href="https://github.com/vibheksoni">GitHub</a>.
+                            An index of 181 Ollama and LM Studio servers I found open to the
+                            internet, with a way for owners to request removal.
                         </p>
                     </article>
                     </div>
+                    <p class="more">
+                        Smaller things include <a href="https://github.com/vibheksoni/t3router">T3 Router</a>,
+                        a Rust client for t3.chat, and
+                        <a href="https://github.com/vibheksoni/VerbalCodeAi">VerbalCodeAI</a>, local code search.
+                        The rest is on <a href="https://github.com/vibheksoni">GitHub</a>.
+                    </p>
                 </section>
 
                 <section id="writing" aria-labelledby="writing-heading">
                     <h2 id="writing-heading">Writing</h2>
-                    <ul class="plain timeline">
-                        <li><span><a href="https://opendoors.wtf/blog/keeping-a-free-ai-api-fair/">Keeping a Free AI API Fair</a></span><span class="when">Nov 2026</span></li>
-                        <li><span><a href="https://opendoors.wtf/blog/stealth-browser-mcp/">How I Built stealth-browser-mcp</a></span><span class="when">Oct 2026</span></li>
-                        <li><span><a href="https://opendoors.wtf/blog/unbuned-bun-executables/">Taking Apart Bun Executables With unbuned</a></span><span class="when">Oct 2026</span></li>
-                        <li><span><a href="https://opendoors.wtf/blog/ferrox-stealer-research/">Ferrox: Dissecting a Modern Rust-Based Infostealer</a></span><span class="when">Feb 2026</span></li>
-                        <li><span><a href="https://opendoors.wtf/blog/ollama-api-security/">Exposing the Risks of Open Ollama APIs</a></span><span class="when">Jan 2026</span></li>
+                    <ul class="plain dated">
+                        <li><span><a href="https://opendoors.wtf/blog/keeping-a-free-ai-api-fair/">Keeping FreeTheAI fair at 246 billion tokens</a></span><span class="when">Nov 2026</span></li>
+                        <li><span><a href="https://opendoors.wtf/blog/stealth-browser-mcp/">How I built stealth-browser-mcp</a></span><span class="when">Oct 2026</span></li>
+                        <li><span><a href="https://opendoors.wtf/blog/unbuned-bun-executables/">Taking apart Bun executables with unbuned</a></span><span class="when">Oct 2026</span></li>
+                        <li><span><a href="https://opendoors.wtf/blog/ferrox-stealer-research/">Ferrox, an infostealer I built in Rust for research</a></span><span class="when">Feb 2026</span></li>
+                        <li><span><a href="https://opendoors.wtf/blog/ollama-api-security/">The risks of open Ollama APIs</a></span><span class="when">Jan 2026</span></li>
                     </ul>
                     <p class="more">More on <a href="https://opendoors.wtf/" rel="me">OpenDoors</a>, my security blog.</p>
                 </section>
 
                 <section id="experience" aria-labelledby="experience-heading">
                     <h2 id="experience-heading">Experience</h2>
-                    <div class="timeline">
+                    <div class="entries">
                     <article class="entry">
                         <h3>Backend engineer and founder, FreeTheAI<span class="when">Nov 2024 to now</span></h3>
                         <p>
-                            Built and run the API, the marketplace, and the Go gateway.
-                            The busiest day so far served over 2.4 billion tokens across
-                            73,000 requests, and people in over 100 countries have used it.
+                            I founded it and I run the gateway, the accounts and the billing.
+                            People in over 100 countries have used it.
                         </p>
                     </article>
                     <article class="entry">
@@ -486,14 +480,14 @@
                     </article>
                     <article class="entry">
                         <h3>Independent software developer<span class="when">2022 to now</span></h3>
-                        <p>Open-source backend, AI infrastructure, and security tools.</p>
+                        <p>Open source tools for AI agents, backend work and reverse engineering.</p>
                     </article>
                     </div>
                 </section>
 
                 <section id="education" aria-labelledby="education-heading">
                     <h2 id="education-heading">Education</h2>
-                    <ul class="plain timeline">
+                    <ul class="plain dated">
                         <li><span>B.S. Computer Science, Western Governors University</span><span class="when">2026</span></li>
                         <li><span>ITIL 4 Foundation, PeopleCert (<a href="https://badges.peoplecert.org/Badge/en/2/3CCF0E54-7F7F-40A5-A9AC-BF1FB204B1AA">verify</a>)</span><span class="when">2026</span></li>
                         <li><span>Linux Essentials, Linux Professional Institute (<a href="https://www.credly.com/badges/60d6cd3d-fbda-4552-8f37-b6ea79a85471">verify</a>)</span><span class="when">2026</span></li>
@@ -504,10 +498,14 @@
                 <section id="about" class="prose" aria-labelledby="about-heading">
                     <h2 id="about-heading">About</h2>
                     <p>
-                        I got into programming trying to understand how the network tools
-                        I kept running into on PlayStation worked. Python came first, then
-                        C, C#, sockets, TCP servers, epoll, and ZMap. These days I mostly
-                        write Python and Go, with some Rust and C.
+                        I started with Python, then learned C and sockets by writing TCP
+                        servers on epoll. These days I mostly write Python and Go, with some
+                        Rust and C.
+                    </p>
+                    <p>
+                        I use coding agents every day and I read what they write. A miss I
+                        often catch is an endpoint that checks the login but never asks
+                        whether this user owns the thing they are asking for.
                     </p>
                 </section>
 
@@ -521,15 +519,14 @@
                         Elsewhere: <a href="https://github.com/vibheksoni" rel="me">GitHub</a>,
                         <a href="https://www.linkedin.com/in/vibheksoni/" rel="me">LinkedIn</a>,
                         <a href="https://x.com/ImVibhek" rel="me">X</a>,
-                        <a href="https://www.youtube.com/@vibheksoni" rel="me">YouTube</a>,
-                        <a href="https://www.instagram.com/nyc.vibhek/" rel="me">Instagram</a>,
-                        and the <a href="https://github.com/Free-The-Ai">Free-The-Ai</a> GitHub org.
+                        <a href="https://www.youtube.com/@vibheksoni" rel="me">YouTube</a>
+                        and <a href="https://www.instagram.com/nyc.vibhek/" rel="me">Instagram</a>.
                     </p>
                 </section>
             </main>
 
             <footer class="foot">
-                <p>Vibhek Soni, also known as vibheksoni and @ImVibhek. New York. Updated December 23, 2026.</p>
+                <p>Vibhek Soni, also known as vibheksoni and @ImVibhek. New York. Updated December 24, 2026.</p>
             </footer>
         </div>
         <script src="js/main.js?v=20261223"></script>
